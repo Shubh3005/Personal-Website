@@ -188,7 +188,7 @@ function sendEmail(event) {
             } else if (error && error.status) {
                 errorMsg += 'Error code: ' + error.status;
             }
-            errorMsg += ' Please try emailing directly at skg5962@psu.edu';
+            errorMsg += ' Please try emailing directly at eshubhamgupta@gmail.com';
             showNotification(errorMsg, 'error');
         })
         .finally(function() {
@@ -580,10 +580,10 @@ const SHUBHAM_KNOWLEDGE = {
     personal: {
         name: "Shubham Gupta",
         role: "AI Engineer / Systems Builder",
-        current_role: "AI Innovation Fellow at Deloitte (Summer 2026)",
+        current_role: "Co-founder of NUSIGHTS and recent Penn State CS graduate",
         tagline: "Engineering the Infrastructure for Responsible AI",
         identity: "Systems Thinker - I don't just train models; I build the plumbing (infrastructure, cost-efficiency, reliability) that makes them viable.",
-        email: "skg5962@psu.edu",
+        email: "eshubhamgupta@gmail.com",
         linkedin: "linkedin.com/in/shubhgupta7049",
         github: "github.com/Shubh3005",
         location: "State College, PA"
@@ -594,7 +594,7 @@ const SHUBHAM_KNOWLEDGE = {
         degree: "B.S. Computer Science",
         minor: "AI Engineering",
         graduation: "December 2026",
-        status: "Current student — Honors thesis in progress"
+        status: "Graduated December 2026. Honors thesis under review at ACL 2027"
     },
     skills: {
         ai_infrastructure: ["RAG Pipelines", "FAISS", "sentence-transformers", "LangChain", "LiteLLM", "Vector Databases", "Groq API", "Gemini API", "OpenAI API", "Prompt Engineering", "Token Optimization"],
@@ -623,8 +623,8 @@ const SHUBHAM_KNOWLEDGE = {
             role: "Undergraduate Research Assistant",
             organization: "Penn State Yadav Lab",
             period: "Oct 2024 – Jan 2026",
-            description: "Validated the Acceptability & Weighted Proximity (AWP) model to improve algorithmic recourse beyond standard proximity-based Counterfactual Explanations. Engineered evaluation pipelines modeling user-specific acceptability thresholds. Achieved 84% human preference prediction accuracy.",
-            publication: "Accepted to AAAI/ACM AIES-26",
+            description: "Validated the Acceptability & Weighted Proximity (AWP) model to improve algorithmic recourse beyond standard proximity-based Counterfactual Explanations. Engineered evaluation pipelines modeling user-specific acceptability thresholds. Across 101 participants, weighted proximity matched human preferences only 53 to 57% of the time.",
+            publication: "Published in Proceedings of AAAI/ACM AIES 2026 (doi.org/10.1609/aies.v9i1.43174)",
             tech: ["Python", "Scikit-learn", "Counterfactual Explanations", "Algorithmic Recourse"]
         },
         pytorch_ignite: {
@@ -654,10 +654,10 @@ const SHUBHAM_KNOWLEDGE = {
         }
     },
     availability: {
-        status: "AI Innovation Fellow @ Deloitte (Summer 2026) · Open to new grad roles — Jan 2027",
-        current: "Currently interning as AI Innovation Fellow at Deloitte for Summer 2026",
+        status: "B.S. Computer Science, Penn State Schreyer Honors · Dec 2026 · Co-founder of NUSIGHTS",
+        current: "Recent Penn State CS graduate (Dec 2026), previously an AI Innovation Fellow intern at Deloitte (Summer 2026)",
         interests: ["AI Infrastructure", "Systems Engineering", "ML Platform Engineering", "Developer Tooling", "Full-stack AI"],
-        work_type: ["Full-time new grad roles (Jan 2027 start)", "Research positions"],
+        work_type: ["Research collaborations", "Technical conversations about AI systems"],
         response_time: "24-48 hours for emails, faster for LinkedIn"
     },
     philosophy: {
@@ -696,10 +696,9 @@ const QA_PATTERNS = [
         patterns: [/codebase/i, /semantic search/i, /faiss/i, /vector search/i, /repo search/i, /code search/i],
         response: () => {
             const p = SHUBHAM_KNOWLEDGE.projects.codebase;
-            return `**${p.name}** — Shubham's most recent project!\n\n` +
+            return `**${p.name}** \n\n` +
                 `**What it does:** ${p.description}\n\n` +
                 `**Tech Stack:** ${p.tech.join(", ")}\n\n` +
-                `Live: <a href="https://${p.live_url}" target="_blank">${p.live_url}</a> · ` +
                 `<a href="https://${p.github}" target="_blank">GitHub</a>`;
         }
     },
@@ -729,9 +728,9 @@ const QA_PATTERNS = [
         response: () => {
             const p = SHUBHAM_KNOWLEDGE.projects;
             return `Here are Shubham's featured projects:\n\n` +
-                `1. **${p.codebase.name}** — AI codebase intelligence: semantic search + multi-repo analysis using FAISS & Groq LLaMA-3.3-70B. Live at ${p.codebase.live_url}\n\n` +
+                `1. **${p.codebase.name}** — AI codebase intelligence: semantic search + multi-repo analysis using FAISS & Groq LLaMA-3.3-70B. Source: ${p.codebase.github}\n\n` +
                 `2. **${p.skiniq.name}** — EfficientNet-B3 skin condition classifier (63% val accuracy, 7 classes), live in production at ${p.skiniq.live_url}\n\n` +
-                `3. **${p.research.name}** — 84% human preference prediction, accepted to AIES-26\n\n` +
+                `3. **${p.research.name}** — published at AIES-26: weighted proximity matched human preferences only 53 to 57% of the time across 101 participants\n\n` +
                 `4. **${p.pytorch_ignite.name}** — Merged open source contribution to 5K-star repo, shipped in v0.5.2\n\n` +
                 `5. **${p.distributed_jbod.name}** — 10x throughput over baseline, built in C\n\n` +
                 `Visit the <a href="projects.html">Projects page</a> to see all 8 projects!`;
@@ -744,7 +743,7 @@ const QA_PATTERNS = [
             return `**Education:**\n\n` +
                 `**${e.university}** — ${e.honors}\n\n` +
                 `${e.degree}, Minor in ${e.minor}\n\n` +
-                `Expected Graduation: ${e.graduation}\n\n` +
+                `Graduated: ${e.graduation}\n\n` +
                 `${e.status}`;
         }
     },
@@ -753,7 +752,7 @@ const QA_PATTERNS = [
         response: () => {
             const a = SHUBHAM_KNOWLEDGE.availability;
             return `**Current Status:** ${a.current}\n\n` +
-                `**After Summer 2026:** ${a.work_type[0]}\n\n` +
+                `**Open to:** ${a.work_type.join(", ")}\n\n` +
                 `**Interested in:** ${a.interests.join(", ")}\n\n` +
                 `**Response time:** ${a.response_time}\n\n` +
                 `Reach out via the <a href="contact.html">contact page</a> or <a href="https://linkedin.com/in/shubhgupta7049" target="_blank">LinkedIn</a>!`;
@@ -778,7 +777,7 @@ const QA_PATTERNS = [
             return `**${p.name}** — ${p.role}\n\n` +
                 `*"${p.tagline}"*\n\n` +
                 `${p.identity}\n\n` +
-                `Currently: **${p.current_role}**. CS senior at Penn State Schreyer Honors College (Dec 2026).\n\n` +
+                `Currently: **${p.current_role}**. B.S. Computer Science, Penn State Schreyer Honors College (Dec 2026).\n\n` +
                 `Learn more on the <a href="about.html">About page</a>!`;
         }
     },
